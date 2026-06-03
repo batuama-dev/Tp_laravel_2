@@ -69,8 +69,11 @@ Dynamisez la page d'accueil en récupérant les données réelles depuis la base
 **Questions :**
 
 1. Comment passe-t-on plusieurs variables à une vue depuis un contrôleur en une seule instruction ?
+   *Réponse : On utilise la fonction `compact('var1', 'var2')` (si les variables existent dans la méthode du contrôleur) ou un tableau associatif dans la fonction `view()`, par exemple : `view('vue', ['var1' => $var1, 'var2' => $var2])`.*
 2. Dans la vue Blade, comment affiche-t-on la valeur d'une variable avec protection contre les failles XSS ?
+   *Réponse : En Blade, on utilise la syntaxe `{{ $variable }}`. Cette syntaxe applique automatiquement un `htmlspecialchars()` pour échapper les caractères spéciaux et ainsi prévenir les attaques XSS.*
 3. Qu'est-ce que la directive `@foreach` en Blade et comment l'utilise-t-on pour afficher une liste d'articles ?
+   *Réponse : C'est une directive de contrôle qui permet d'itérer sur une collection ou un tableau. On l'utilise ainsi : `@foreach($articles as $article) ... @endforeach`.*
 
 ---
 
@@ -95,8 +98,11 @@ Dynamisez la page de liste des articles.
 **Questions :**
 
 1. Quelle est la différence entre `Post::all()` et `Post::limit(10)->orderByDesc('id')->get()` ? Quand préfère-t-on l'une ou l'autre ?
+   *Réponse : `Post::all()` récupère tous les enregistrements de la table, ce qui peut être très lourd si la table est grande. `Post::limit(10)->orderByDesc('id')->get()` exécute une requête SQL optimisée qui ne récupère que les 10 derniers éléments. On préfère la seconde approche pour la performance.*
 2. Comment compte-t-on le nombre total d'enregistrements d'un modèle en Eloquent ?
+   *Réponse : On utilise la méthode `Model::count()`.*
 3. Comment utilise-t-on `@forelse` en Blade et en quoi est-il plus pratique que `@foreach` lorsqu'une collection peut être vide ?
+   *Réponse : `@forelse` permet d'itérer sur une collection et de définir un bloc `@empty` qui s'exécutera automatiquement si la collection est vide. C'est plus pratique que `@foreach` car cela évite d'avoir à faire un `if` préalable pour vérifier si la collection est vide.*
 
 ---
 
@@ -111,8 +117,11 @@ Dynamisez la page des catégories.
 **Questions :**
 
 1. Comment définit-on une relation `hasMany` entre un modèle `Category` et un modèle `Post` en Eloquent ?
+   *Réponse : Dans le modèle `Category.php`, on ajoute : `public function posts() { return $this->hasMany(Post::class); }`.*
 2. Comment accède-t-on au nombre d'articles d'une catégorie dans une vue Blade — quelle est la différence entre `$category->posts->count()` et `$category->posts()->count()` ?
+   *Réponse : `$category->posts->count()` charge tous les posts associés en mémoire puis les compte (ce qui est lourd). `$category->posts()->count()` exécute une requête SQL `SELECT count(*)` directement sur la base de données (ce qui est beaucoup plus efficace).*
 3. Qu'est-ce que le **chargement eager** (`with()`) et pourquoi est-il important pour éviter le problème des requêtes N+1 lors de l'affichage des catégories avec leur nombre d'articles ?
+   *Réponse : Le chargement eager (`with()`) permet de charger les relations demandées en même temps que le modèle principal en une seule requête SQL supplémentaire. Cela évite le problème des requêtes N+1, où Laravel exécute une nouvelle requête pour chaque catégorie afin de récupérer ses articles.*
 
 ---
 
@@ -133,8 +142,11 @@ Dynamisez la page à propos.
 **Questions :**
 
 1. Le modèle `User` existe déjà par défaut dans Laravel — dans quel fichier se trouve-t-il et quels attributs contient-il par défaut ?
+   *Réponse : Il se trouve dans `app/Models/User.php`. Par défaut, il contient `name`, `email` et `password`.*
 2. Comment affiche-t-on conditionnellement un élément dans Blade — par exemple, n'afficher la liste des utilisateurs que si elle n'est pas vide ?
+   *Réponse : On utilise la directive `@if` : `@if($users->isNotEmpty()) ... @endif`.*
 3. Qu'est-ce que la directive `@empty` en Blade ?
+   *Réponse : C'est une directive utilisée à l'intérieur d'un `@forelse` qui définit le contenu à afficher si la collection itérée est vide.*
 
 ---
 
@@ -151,8 +163,11 @@ Dynamisez la page principale du tableau de bord.
 **Questions :**
 
 1. Comment récupérer les 7 derniers articles insérés en base de données avec Eloquent ?
+   *Réponse : `Post::latest('id')->limit(7)->get();`.*
 2. Comment accède-t-on à une colonne spécifique d'un objet Eloquent dans une vue Blade — par exemple le titre d'un article ?
+   *Réponse : `$article->title`.*
 3. Qu'est-ce que `$article->created_at` et comment le formater dans une vue Blade pour afficher une date lisible ?
+   *Réponse : `$article->created_at` est une instance de la classe `Carbon` (une extension de PHP `DateTime`). On peut le formater avec `->translatedFormat('d F Y')` ou `->format('d/m/Y')`.*
 
 ---
 
@@ -167,8 +182,11 @@ Dynamisez la page de gestion des articles dans le dashboard.
 **Questions :**
 
 1. Comment récupérer les articles **avec leur catégorie associée** en une seule requête Eloquent (sans faire de requête supplémentaire pour chaque article) ?
+   *Réponse : On utilise la méthode `with()` : `Post::with('category')->get();`.*
 2. Comment affiche-t-on le nom de la catégorie d'un article dans Blade si la relation `belongsTo` est définie sur le modèle `Post` ?
+   *Réponse : `$article->category->name`.*
 3. Qu'est-ce qu'un **accesseur** (`get...Attribute`) en Eloquent et dans quel cas pourrait-il être utile ici ?
+   *Réponse : C'est une méthode définie dans le modèle qui permet de transformer une valeur au moment de l'accès à un attribut. Par exemple, un accesseur `getStatusAttribute()` pourrait retourner une chaîne lisible "Publié" ou "Brouillon" basée sur la valeur d'une colonne `published_at`.*
 
 ---
 
@@ -185,8 +203,11 @@ Dynamisez les trois pages de gestion restantes du dashboard.
 **Questions :**
 
 1. Comment définit-on une relation `belongsTo` entre un commentaire et un article en Eloquent ?
+   *Réponse : Dans le modèle `Comment.php` : `public function post() { return $this->belongsTo(Post::class); }`.*
 2. Dans la page des commentaires, comment affiche-t-on le titre de l'article auquel appartient un commentaire, en supposant que la relation est correctement définie ?
+   *Réponse : `$comment->post->title`.*
 3. Quelle méthode Eloquent utilise-t-on pour récupérer **tous** les enregistrements d'une table sans condition ?
+   *Réponse : `Model::all()`.*
 
 ---
 

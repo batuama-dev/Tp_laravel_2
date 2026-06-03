@@ -17,36 +17,27 @@
                 sur des sujets qui comptent vraiment.</p>
             <div class="hero-stats">
                 <div>
-                    <div class="stat-num">50</div>
+                    <div class="stat-num">{{ $stats['posts'] }}</div>
                     <div class="stat-label">Articles publiés</div>
                 </div>
                 <div>
-                    <div class="stat-num">5</div>
+                    <div class="stat-num">{{ $stats['categories'] }}</div>
                     <div class="stat-label">Catégories</div>
                 </div>
                 <div>
-                    <div class="stat-num">250</div>
+                    <div class="stat-num">{{ $stats['comments'] }}</div>
                     <div class="stat-label">Commentaires</div>
                 </div>
             </div>
         </div>
         <div class="hero-visual">
+            @foreach($articles->reverse() as $article)
             <div class="stack-card">
-                <div class="card-label">Vitae</div>
-                <div class="card-title-sm">Sed molestiae omnis ratione ea enim</div>
-                <div class="card-excerpt-sm">Un article fascinant sur les mystères de la vie quotidienne...</div>
+                <div class="card-label">{{ $article->category->name }}</div>
+                <div class="card-title-sm">{{ $article->title }}</div>
+                <div class="card-excerpt-sm">{{ \Illuminate\Support\Str::limit($article->content, 60) }}</div>
             </div>
-            <div class="stack-card">
-                <div class="card-label">Dignissimos</div>
-                <div class="card-title-sm">Veniam maxime autem enim</div>
-                <div class="card-excerpt-sm">Explorer les chemins inattendus de la connaissance...</div>
-            </div>
-            <div class="stack-card">
-                <div class="card-label" style="color:var(--accent)">À la une</div>
-                <div class="card-title-sm" style="color:#F5F0E8">Excepturi eligendi aliquid iste laboriosam</div>
-                <div class="card-excerpt-sm" style="color:#8C7B6B">Le dernier article qui fait parler tout le monde...
-                </div>
-            </div>
+            @endforeach
         </div>
     </section>
 
@@ -56,12 +47,10 @@
             <a href="{{ route('categories.index') }}" class="section-link">Voir toutes →</a>
         </div>
         <div class="categories-row">
-            <a href="#" class="cat-pill active">Tout</a>
-            <a href="#" class="cat-pill">Vitae</a>
-            <a href="#" class="cat-pill">Dignissimos</a>
-            <a href="#" class="cat-pill">Optio</a>
-            <a href="#" class="cat-pill">Aperiam</a>
-            <a href="#" class="cat-pill">Tenetur</a>
+            <a href="{{ route('articles.index') }}" class="cat-pill active">Tout</a>
+            @foreach($categories as $category)
+                <a href="#" class="cat-pill">{{ $category->name }}</a>
+            @endforeach
         </div>
     </section>
 
@@ -71,39 +60,20 @@
             <a href="{{ route('articles.index') }}" class="section-link">Voir tout →</a>
         </div>
         <div class="articles-grid">
-            <a href="{{ route('articles.show', 'excepturi-eligendi-aliquid-iste-laboriosam') }}" class="article-card featured">
-                <div class="article-cat">Vitae &bull; À la une</div>
-                <h2 class="article-title">Excepturi eligendi aliquid iste laboriosam et soluta cum</h2>
-                <p class="article-excerpt">Recusandae non totam rerum vero at. Vel ut soluta ipsum nihil aut natus
-                    suscipit explicabo. Non pariatur accusantium possimus molestiae et numquam est aperiam. Excepturi
-                    consequuntur et voluptatem adipisci doloribus et. Tenetur eligendi earum qui sunt qui. Facilis unde
-                    iure perferendis commodi corrupti blanditiis earum.</p>
+            @foreach($articles as $article)
+            <a href="{{ route('articles.show', $article->slug) }}" class="article-card {{ $loop->first ? 'featured' : '' }}">
+                <div class="article-cat">{{ $article->category->name }} @if($loop->first) &bull; À la une @endif</div>
+                <h{{ $loop->first ? '2' : '3' }} class="article-title">{{ $article->title }}</h{{ $loop->first ? '2' : '3' }}>
+                <p class="article-excerpt">{{ \Illuminate\Support\Str::limit($article->content, $loop->first ? 200 : 100) }}</p>
                 <div class="article-meta">
-                    <span>Jacklyn Lueilwitz</span>
-                    <span>15 juillet 2015</span>
-                    <span>5 commentaires</span>
+                    <span>{{ $article->user->name }}</span>
+                    <span>{{ $article->created_at->translatedFormat('d F Y') }}</span>
+                    @if($loop->first)
+                        <span>{{ $article->comments_count }} commentaires</span>
+                    @endif
                 </div>
             </a>
-            <a href="{{ route('articles.show', 'excepturi-eligendi-aliquid-iste-laboriosam') }}" class="article-card">
-                <div class="article-cat">Aperiam</div>
-                <h3 class="article-title">Aut repellat ut qui et</h3>
-                <p class="article-excerpt">Pariatur nobis dicta esse cum. Magni nesciunt facere exercitationem. Dolorum
-                    est facilis quia voluptatum architecto in quibusdam ex unde enim.</p>
-                <div class="article-meta">
-                    <span>Dr. Travon Kirlin</span>
-                    <span>8 oct. 2019</span>
-                </div>
-            </a>
-            <a href="{{ route('articles.show', 'excepturi-eligendi-aliquid-iste-laboriosam') }}" class="article-card">
-                <div class="article-cat">Optio</div>
-                <h3 class="article-title">Dignissimos et eaque aut sed fugiat et</h3>
-                <p class="article-excerpt">Voluptas quod nihil voluptatum animi voluptates mollitia sed. Perspiciatis
-                    blanditiis libero earum quod eos omnis. Placeat nesciunt ut ut eos.</p>
-                <div class="article-meta">
-                    <span>Dr. Jenifer Sipes</span>
-                    <span>23 sept. 1988</span>
-                </div>
-            </a>
+            @endforeach
         </div>
     </section>
 

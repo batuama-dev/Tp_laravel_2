@@ -7,7 +7,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Post extends Model
 {
-    use HasFactory;
+    protected $casts = [
+        'published_at' => 'datetime',
+        'created_at' => 'datetime',
+    ];
 
     public function category()
     {

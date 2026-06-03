@@ -12,23 +12,23 @@
 <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-label">Articles publiés</div>
-                    <div class="stat-value">26</div>
-                    <div class="stat-change up">↑ Sur 50 total</div>
+                    <div class="stat-value">{{ $stats['posts'] }}</div>
+                    <div class="stat-change">Total des articles</div>
                 </div>
                 <div class="stat-card green">
                     <div class="stat-label">Commentaires</div>
-                    <div class="stat-value">250</div>
-                    <div class="stat-change">5 par article en moyenne</div>
+                    <div class="stat-value">{{ $stats['comments'] }}</div>
+                    <div class="stat-change">Total des commentaires</div>
                 </div>
                 <div class="stat-card orange">
                     <div class="stat-label">Utilisateurs</div>
-                    <div class="stat-value">305</div>
-                    <div class="stat-change up">↑ +12 ce mois</div>
+                    <div class="stat-value">{{ $stats['users'] }}</div>
+                    <div class="stat-change">Total des utilisateurs</div>
                 </div>
                 <div class="stat-card yellow">
                     <div class="stat-label">Catégories</div>
-                    <div class="stat-value">5</div>
-                    <div class="stat-change">10 articles / catégorie</div>
+                    <div class="stat-value">{{ $stats['categories'] }}</div>
+                    <div class="stat-change">Total des catégories</div>
                 </div>
             </div>
 
@@ -48,36 +48,20 @@
                             </tr>
                         </thead>
                         <tbody>
+                            @foreach($recentPosts as $article)
                             <tr>
-                                <td class="truncate">Excepturi eligendi aliquid iste laboriosam</td>
-                                <td class="text-muted">Optio</td>
-                                <td><span class="badge badge-published">Publié</span></td>
-                                <td class="text-muted">15 jul. 2015</td>
+                                <td class="truncate">{{ $article->title }}</td>
+                                <td class="text-muted">{{ $article->category->name }}</td>
+                                <td>
+                                    @if($article->published_at)
+                                        <span class="badge badge-published">Publié</span>
+                                    @else
+                                        <span class="badge badge-draft">Brouillon</span>
+                                    @endif
+                                </td>
+                                <td class="text-muted">{{ $article->published_at ? $article->published_at->translatedFormat('d M Y') : '—' }}</td>
                             </tr>
-                            <tr>
-                                <td class="truncate">Aut repellat ut qui et</td>
-                                <td class="text-muted">Aperiam</td>
-                                <td><span class="badge badge-published">Publié</span></td>
-                                <td class="text-muted">8 oct. 2019</td>
-                            </tr>
-                            <tr>
-                                <td class="truncate">Dignissimos et eaque aut sed fugiat et</td>
-                                <td class="text-muted">Optio</td>
-                                <td><span class="badge badge-published">Publié</span></td>
-                                <td class="text-muted">23 sep. 1988</td>
-                            </tr>
-                            <tr>
-                                <td class="truncate">Aut eveniet libero autem voluptatum eos</td>
-                                <td class="text-muted">Optio</td>
-                                <td><span class="badge badge-draft">Brouillon</span></td>
-                                <td class="text-muted">—</td>
-                            </tr>
-                            <tr>
-                                <td class="truncate">Veritatis ut corrupti minus harum</td>
-                                <td class="text-muted">Optio</td>
-                                <td><span class="badge badge-published">Publié</span></td>
-                                <td class="text-muted">6 fév. 1984</td>
-                            </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>
